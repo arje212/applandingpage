@@ -1,0 +1,58 @@
+{
+  "name": "PackingList",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Name of the packing list or trip"
+    },
+    "mountain": {
+      "type": "string",
+      "description": "Target mountain or destination"
+    },
+    "trip_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Scheduled date of the trip"
+    },
+    "reminder_enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether reminder is enabled"
+    },
+    "reminder_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date to be reminded"
+    },
+    "items": {
+      "type": "array",
+      "description": "List of packing items",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "checked": {
+            "type": "boolean"
+          },
+          "category": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes for the trip"
+    }
+  },
+  "required": [
+    "title",
+    "mountain"
+  ]
+}
